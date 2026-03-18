@@ -1,0 +1,134 @@
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Lato:wght@300;400;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+    /* Warm cream page background #F7F2EA */
+    --background: 0.965 0.012 80;
+    /* Deep warm charcoal #2A2724 */
+    --foreground: 0.19 0.012 55;
+    /* Off-white card surface */
+    --card: 0.978 0.008 80;
+    --card-foreground: 0.19 0.012 55;
+    --popover: 0.978 0.008 80;
+    --popover-foreground: 0.19 0.012 55;
+    /* Gold accent #C9A96E */
+    --primary: 0.72 0.09 75;
+    --primary-foreground: 0.978 0.008 80;
+    /* Light cream secondary */
+    --secondary: 0.95 0.015 75;
+    --secondary-foreground: 0.19 0.012 55;
+    --muted: 0.95 0.015 75;
+    /* Muted taupe #6B5E52 */
+    --muted-foreground: 0.44 0.025 55;
+    --accent: 0.93 0.018 75;
+    --accent-foreground: 0.19 0.012 55;
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+    /* Warm beige-gray border #D8CBB8 */
+    --border: 0.84 0.022 75;
+    --input: 0.84 0.022 75;
+    --ring: 0.72 0.09 75;
+    --chart-1: 0.72 0.09 75;
+    --chart-2: 0.745 0.09 75;
+    --chart-3: 0.6 0.118 184.704;
+    --chart-4: 0.828 0.189 84.429;
+    --chart-5: 0.769 0.188 70.08;
+    --sidebar: 0.95 0.015 75;
+    --sidebar-foreground: 0.19 0.012 55;
+    --sidebar-primary: 0.72 0.09 75;
+    --sidebar-primary-foreground: 0.978 0.008 80;
+    --sidebar-accent: 0.93 0.018 75;
+    --sidebar-accent-foreground: 0.19 0.012 55;
+    --sidebar-border: 0.84 0.022 75;
+    --sidebar-ring: 0.72 0.09 75;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Lato", sans-serif;
+    font-weight: 400;
+    line-height: 1.6;
+  }
+}
+
+/* Fade-in animation utilities */
+.fade-in-up {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.fade-in-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.fade-in {
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+
+.fade-in.visible {
+  opacity: 1;
+}
+
+/* Staggered delays */
+.delay-100 {
+  transition-delay: 0.1s;
+}
+.delay-200 {
+  transition-delay: 0.2s;
+}
+.delay-300 {
+  transition-delay: 0.3s;
+}
+.delay-400 {
+  transition-delay: 0.4s;
+}
+.delay-500 {
+  transition-delay: 0.5s;
+}
+
+/* Gold divider line */
+.gold-line {
+  display: block;
+  width: 60px;
+  height: 2px;
+  background: linear-gradient(90deg, #c9a96e, #d4af7a);
+  margin: 1rem auto;
+}
+
+.gold-line-left {
+  display: block;
+  width: 60px;
+  height: 2px;
+  background: linear-gradient(90deg, #c9a96e, #d4af7a);
+  margin: 1rem 0;
+}
+
+/* Parallax container */
+.parallax-section {
+  background-attachment: fixed;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+@media (max-width: 768px) {
+  .parallax-section {
+    background-attachment: scroll;
+  }
+}
